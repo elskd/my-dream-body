@@ -172,16 +172,28 @@
     return shell(title("Питание", "Собери рацион заранее — и оставь голове меньше решений.") + '<div class="segmented">' + nav + '</div>' + body);
   }
 
-  function mealPlan() {
-    var days = [-2,-1,0,1,2,3,4].map(function (n) {
-      var d = iso(n), dt = new Date(d), list = state.meals.filter(function (m) { return m.date === d; });
-      return '<div class="dayColumn ' + (n === 0 ? "selectedDay" : "") + '"><div class="dayDate"><span>' + dt.toLocaleDateString("ru-RU", { weekday: "short" }) + '</span><b>' + dt.getDate() + '</b></div>' + list.map(function (m) {
-        return '<div class="smallMeal"><img src="' + m.image + '"><div><strong>' + esc(m.name) + '</strong><span>' + m.kcal + ' ккал</span></div><button onclick="MDB.eat(\'' + m.id + '\')">' + (m.eaten ? "✓" : "○") + '</button></div>';
-      }).join("") + '<button class="plusLine" onclick="MDB.addMealPrompt(\'' + d + '\')">＋ добавить</button></div>';
-    }).join("");
-    return '<section class="panel plannerPanel"><div class="sectionTop"><div><span class="eyebrow">WEEK PLAN</span><h3>Рацион на неделю</h3></div><button class="primaryBtn" onclick="MDB.addMealPrompt(\'' + iso() + '\')">＋ блюдо</button></div><div class="daysScroller">' + days + '</div></section>';
+  var planDate = iso();
+  var mealTypes = [["breakfast","Завтрак"],["lunch","Обед"],["dinner","Ужин"],["snack","Перекус"]];
+  function shiftDate(date,n){var d=new Date(date+"T12:00:00");d.setDate(d.getDate()+n);return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+  function selectPlanDate(d){if(/^\d{4}-\d{2}-\d{2}$/.test(d)){planDate=d;render();}}
+  function mealType(m){if(m.type)return m.type;return ({m1:"breakfast",m2:"lunch",m3:"snack",m4:"dinner"})[m.id]||"snack";}
+  function planSum(list){return list.reduce(function(a,m){["kcal","p","f","c"].forEach(function(k){a[k]+=Number(m[k])||0;});return a;},{kcal:0,p:0,f:0,c:0});}
+  function mealPlan(){
+    var list=state.meals.filter(function(m){return m.date===planDate;});
+    var planned=planSum(list), eaten=planSum(list.filter(function(m){return m.eaten;}));
+    var day=new Date(planDate+"T12:00:00"), monday=shiftDate(planDate,-((day.getDay()+6)%7));
+    var days=Array.from({length:7},function(_,i){var d=shiftDate(monday,i),dt=new Date(d+"T12:00:00");return '<button class="planDay '+(d===planDate?'chosen':'')+'" onclick="MDB.selectPlanDate(\''+d+'\')"><span>'+dt.toLocaleDateString("ru-RU",{weekday:"short"})+'</span><b>'+dt.getDate()+'</b></button>';}).join("");
+    return '<section class="panel foodPlanner"><div class="sectionTop"><h3>План питания</h3><button class="primaryBtn" onclick="MDB.selectPlanDate(\''+iso()+'\')">Сегодня</button></div><div class="planCalendar"><button aria-label="Предыдущая неделя" onclick="MDB.selectPlanDate(\''+shiftDate(planDate,-7)+'\')">‹</button><input aria-label="Выбрать дату" type="date" value="'+planDate+'" onchange="MDB.selectPlanDate(this.value)"><button aria-label="Следующая неделя" onclick="MDB.selectPlanDate(\''+shiftDate(planDate,7)+'\')">›</button></div><div class="planDays">'+days+'</div><div class="planTotals"><span>Съедено / запланировано</span><div>'+[["Ккал","kcal"],["Белки","p"],["Жиры","f"],["Углеводы","c"]].map(function(x){return '<div><small>'+x[0]+'</small><b>'+Math.round(eaten[x[1]]*10)/10+' / '+Math.round(planned[x[1]]*10)/10+'</b></div>';}).join("")+'</div></div></section><div class="planGroups">'+mealTypes.map(function(type){var items=list.filter(function(m){return mealType(m)===type[0];});return '<section class="panel planGroup"><div class="sectionTop"><h3>'+type[1]+'</h3><button class="primaryBtn" onclick="MDB.choosePlanMeal(\''+type[0]+'\')">＋ Добавить</button></div>'+ (items.length?items.map(function(m){return '<div class="planMeal"><button class="mealCheck '+(m.eaten?'done':'')+'" aria-label="Отметить съеденным" onclick="MDB.eat(\''+esc(m.id)+'\')">'+(m.eaten?'✓':'')+'</button><div><strong>'+esc(m.name)+'</strong><span>'+m.kcal+' ккал · Б '+m.p+' · Ж '+m.f+' · У '+m.c+'</span></div><button aria-label="Редактировать" onclick="MDB.editPlanMeal(\''+esc(m.id)+'\')">✎</button><button aria-label="Удалить" onclick="MDB.deletePlanMeal(\''+esc(m.id)+'\')">×</button></div>';}).join(""):'<p class="planEmpty">Пока ничего не запланировано</p>')+'</section>';}).join("")+'</div>';
   }
-
+  function choosePlanMeal(type){
+    modal("Добавить в рацион",[{label:"Блюдо",name:"dish",type:"select",options:[["","Ввести вручную"]].concat(state.dishes.map(function(d){return [d.id,d.name];}))}],function(f){var d=state.dishes.find(function(x){return x.id===f.get("dish");});if(d){state.meals.push(Object.assign({},d,{id:"m"+Date.now(),date:planDate,type:type,eaten:false}));save();}else{setTimeout(function(){planMealForm(null,type);},0);}});
+  }
+  function planMealForm(m,type){
+    modal(m?"Редактировать блюдо":"Новое блюдо",[{label:"Название",name:"name",required:true,value:m?m.name:""},{label:"Приём пищи",name:"type",type:"select",options:mealTypes.slice().sort(function(a,b){return Number(b[0]===(m?mealType(m):type))-Number(a[0]===(m?mealType(m):type));})},{label:"Калории",name:"kcal",type:"number",required:true,value:m?m.kcal:""},{label:"Белки",name:"p",type:"number",value:m?m.p:""},{label:"Жиры",name:"f",type:"number",value:m?m.f:""},{label:"Углеводы",name:"c",type:"number",value:m?m.c:""}],function(f){var values={name:f.get("name"),type:f.get("type"),kcal:Math.max(0,+f.get("kcal")||0),p:Math.max(0,+f.get("p")||0),f:Math.max(0,+f.get("f")||0),c:Math.max(0,+f.get("c")||0)};if(m){Object.assign(m,values);}else{state.meals.push(Object.assign(values,{id:"m"+Date.now(),date:planDate,eaten:false,image:images.bowl}));}save();});
+    document.querySelectorAll("#mdbForm input[type=number]").forEach(function(el){el.min="0";el.step="any";});
+  }
+  function editPlanMeal(id){var m=state.meals.find(function(x){return x.id===id;});if(m)planMealForm(m,mealType(m));}
+  function deletePlanMeal(id){if(confirm("Удалить блюдо из плана?")){state.meals=state.meals.filter(function(m){return m.id!==id;});save();render();}}
   function kbu() {
     var t = totals(), p = state.profile;
     return '<section class="kbuHero"><div><span class="eyebrow">TODAY</span><h2>Осталось на сегодня</h2><p>Подбирай еду по цифрам, но не забывай про удовольствие.</p></div><div class="remaining"><strong>' + Math.max(0,p.calories-t.k) + '</strong><span>ккал</span></div></section><div class="fourStats">' +
@@ -251,6 +263,6 @@
   function setSub(k,v){sub[k]=v;render();}
   function go(p){page=p;if(p==="nutrition"&&!sub.nutrition)sub.nutrition="plan";if(p==="training"&&!sub.training)sub.training="plan";render();}
   function render(){var root=document.getElementById("app");if(!root)return;root.innerHTML=page==="home"?home():page==="nutrition"?nutrition():page==="training"?training():page==="progress"?progress():settings();}
-  window.MDB={go:go,setSub:setSub,eat:eat,doneWorkout:doneWorkout,toggleFridge:toggleFridge,addDish:addDish,addMealPrompt:addMealPrompt,quickAdd:quickAdd,planWorkout:planWorkout,saveProfile:saveProfile,saveTargets:saveTargets,toggleSection:toggleSection,closeModal:closeModal};
+  window.MDB={selectPlanDate:selectPlanDate,choosePlanMeal:choosePlanMeal,editPlanMeal:editPlanMeal,deletePlanMeal:deletePlanMeal,go:go,setSub:setSub,eat:eat,doneWorkout:doneWorkout,toggleFridge:toggleFridge,addDish:addDish,addMealPrompt:addMealPrompt,quickAdd:quickAdd,planWorkout:planWorkout,saveProfile:saveProfile,saveTargets:saveTargets,toggleSection:toggleSection,closeModal:closeModal};
   render();
 })();

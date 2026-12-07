@@ -218,3 +218,15 @@ button,input,select{font:inherit}button{cursor:pointer}img{display:block;max-wid
 
 /* Daily food planner */
 .foodPlanner{margin-bottom:14px}.planCalendar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:18px 0 12px}.planCalendar button{border:0;background:#f0edff;color:#62578c;border-radius:12px;width:36px;height:36px;font-size:24px}.planCalendar input{min-width:0;border:1px solid #ebe8f0;border-radius:10px;padding:8px;color:#40374f;background:white;font-size:14px}.planDays{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.planDay{border:0;background:#f7f5fa;border-radius:12px;padding:10px 2px;color:#77717e;display:grid;gap:5px;justify-items:center;font-size:13px}.planDay b{font-size:17px;font-weight:600}.planDay.chosen{background:#e5ddff;color:#51417c}.planTotals{margin-top:18px;background:#f7f5fb;border-radius:16px;padding:12px}.planTotals>span{font-size:13px;color:#77717e}.planTotals>div{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:10px}.planTotals small{display:block;color:#77717e;font-size:11px}.planTotals b{display:block;font-size:14px;font-weight:600;margin-top:5px;overflow-wrap:anywhere}.planGroups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.planGroup .sectionTop{align-items:center}.planMeal{display:flex;align-items:center;gap:9px;padding:12px 0;border-bottom:1px solid #eeeaf2}.planMeal>div{flex:1;min-width:0}.planMeal strong{display:block;font-size:14px;font-weight:600;overflow-wrap:anywhere}.planMeal span{display:block;font-size:12px;color:#85818e;margin-top:4px}.planMeal>button:not(.mealCheck){border:0;background:#f6f3fa;color:#756a9b;border-radius:8px;width:28px;height:30px;font-size:17px;flex-shrink:0}.planMeal .mealCheck{flex-shrink:0}.planEmpty{color:#99939f;margin:18px 0 5px}@media(max-width:760px){.planGroups{grid-template-columns:1fr}.planDay{padding:9px 1px}.planTotals{padding:10px}.planTotals b{font-size:13px}}
+
+.trainingList{display:grid;gap:8px;margin-top:16px}
+.trainingList .trainingDay{min-height:0;padding:12px 14px;display:grid;grid-template-columns: minmax(88px, .7fr) minmax(0,2fr) auto;align-items:center;gap:8px}
+.trainingList .dayDate{margin:0;justify-content:flex-start;gap:7px;flex-wrap:wrap}
+.trainingList .dayDate span{font-size:11px;text-transform:capitalize}
+.trainingList .dayDate b{font-size:13px;flex-shrink:0}
+.trainingList .plannedWorkout{grid-column:2;min-width:0;border:0;padding:4px 0}
+.trainingList .plannedWorkout img{width:36px;height:36px;flex-shrink:0}
+.trainingList .plannedWorkout span{font-size:12px!important;line-height:1.3}
+.trainingList .plannedWorkout strong{font-weight:600;overflow-wrap:anywhere}
+.trainingList .plusLine{grid-column:3;grid-row:1;width:auto;white-space:nowrap;font-size:12px;padding:8px 0;color:#756a9b}
+@media(max-width:760px){.trainingList .trainingDay{grid-template-columns:1fr auto;padding:12px}.trainingList .plannedWorkout{grid-column:1/-1}.trainingList .plusLine{grid-column:2}.trainingList .dayDate span{font-size:13px}.trainingListPanel .sectionTop{flex-wrap:wrap}}

@@ -125,7 +125,7 @@
   }
 
   function title(title, subtitle) {
-    return '<div class="pageTitle"><div><h1>' + title + '</h1></div><button class="todayPill">' + new Date().toLocaleDateString("ru-RU", { day: "numeric", month: "short" }) + ' <span>⌄</span></button></div>';
+    return '<div class="pageTitle"><div><h1>' + title + '</h1><p>' + subtitle + '</p></div><button class="todayPill">' + new Date().toLocaleDateString("ru-RU", { day: "numeric", month: "short" }) + ' <span>⌄</span></button></div>';
   }
 
   function progressRing(value, max) {

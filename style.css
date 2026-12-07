@@ -230,3 +230,5 @@ button,input,select{font:inherit}button{cursor:pointer}img{display:block;max-wid
 .trainingList .plannedWorkout strong{font-weight:600;overflow-wrap:anywhere}
 .trainingList .plusLine{grid-column:3;grid-row:1;width:auto;white-space:nowrap;font-size:12px;padding:8px 0;color:#756a9b}
 @media(max-width:760px){.trainingList .trainingDay{grid-template-columns:1fr auto;padding:12px}.trainingList .plannedWorkout{grid-column:1/-1}.trainingList .plusLine{grid-column:2}.trainingList .dayDate span{font-size:13px}.trainingListPanel .sectionTop{flex-wrap:wrap}}
+
+.trainingCards{display:grid;grid-template-columns:1fr;gap:12px}.trainingListCard .sectionTop{align-items:center}.trainingDateLabel{display:block;color:#85818e;font-size:12px;margin-top:5px}.trainingListCard .planMeal{margin-top:5px}.trainingListCard .planEmpty{margin:14px 0 4px}.trainingListCard .primaryBtn{flex-shrink:0}

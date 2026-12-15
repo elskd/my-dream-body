@@ -103,46 +103,17 @@
   }
   function iconButton(icon, label) { return '<button class="iconBtn" title="' + esc(label) + '">' + icon + '</button>'; }
 
-  function shell(content) {
-    var items = [
-      ["home", "Главная", "home"],
-      ["nutrition", "Питание", "food"],
-      ["training", "Тренировки", "gym"],
-      ["progress", "Прогресс", "chart"],
-      ["settings", "Профиль", "user"]
-    ].filter(function (x) { return x[0] === "home" || x[0] === "settings" || state.settings[x[0]] !== false; });
 
-    var nav = items.map(function (x) {
-      return '<button class="' + (page === x[0] ? "active" : "") + '" onclick="MDB.go(\'' + x[0] + '\')"><span class="navIcon">' + navIcon(x[2]) + '</span><span>' + x[1] + '</span></button>';
-    }).join("");
-
-    return '<div class="appShell">' +
-      '<aside class="desktopNav"><div class="logo">My Dream Body</div><div class="navLinks">' + nav + '</div><div class="navQuote"><span>YOUR BODY</span><strong>YOUR<br>PROJECT</strong><small>♡</small></div></aside>' +
-      '<main class="pageMain"><header class="topHeader"><div class="searchBox">⌕ <span>Найти в My Dream Body</span></div><div class="headerActions">' + iconButton("♡", "Избранное") + iconButton("♧", "Уведомления") + '<button class="profileMini" onclick="MDB.go(\'settings\')"><span>' + esc(state.profile.name.charAt(0)) + '</span>' + esc(state.profile.name) + '</button></div></header>' +
-      '<div class="mobileHeader"><div class="logo">my dream <b>body</b></div><button class="roundIcon">♡</button></div>' +
-      content +
-      '</main><nav class="mobileNav">' + nav + '<button class="addFloat" onclick="MDB.quickAdd()">＋</button></nav></div>';
+  function shell(content){
+    var items=[["home","Главная","home"],["nutrition","Питание","food"],["training","Тренировки","gym"],["progress","Прогресс","chart"],["settings","Профиль","user"]].filter(x=>x[0]==="home"||x[0]==="settings"||state.settings[x[0]]!==false);
+    var nav=items.map(x=>'<button class="navItem '+(page===x[0]?"active":"")+'" onclick="MDB.go(\''+x[0]+'\')"><span class="navIcon">'+navIcon(x[2])+'</span><span>'+x[1]+'</span></button>').join("");
+    return '<div class="appShell"><aside class="desktopNav"><div class="logo">My Dream Body</div><div class="navLinks">'+nav+'</div></aside><main class="pageMain">'+content+'</main><nav class="mobileNav">'+nav+'</nav></div>';
   }
-
-  function title(title, subtitle) {
-    return '<div class="pageTitle"><div><h1>' + title + '</h1></div><button class="todayPill">' + new Date().toLocaleDateString("ru-RU", { day: "numeric", month: "short" }) + ' <span>⌄</span></button></div>';
-  }
-
-  function progressRing(value, max) {
-    return '<div class="progressRing" style="--value:' + pct(value, max) + '%"><div><strong>' + Math.max(0, Math.round(max - value)) + '</strong><span>ккал осталось</span></div></div>';
-  }
-
-  function macroCard(name, value, max, cls) {
-    return '<div class="macroCard ' + cls + '"><div class="macroTop"><span>' + name + '</span><b>' + value + '<small> / ' + max + ' г</small></b></div><div class="macroTrack"><i style="width:' + pct(value, max) + '%"></i></div></div>';
-  }
-
-
+  function title(name){return '<div class="pageTitle"><h1>'+esc(name)+'</h1>'+(name==="Главная"?'<span class="muted">'+new Date().toLocaleDateString("ru-RU",{day:"numeric",month:"long"})+'</span>':'')+'</div>';}
   function home(){
-    var t=totals(),p=state.profile;
-    var balance='<section class="panel pinkBalance"><h3>Калории за день</h3><div class="balanceSplit"><div><small>Съедено</small><p class="balanceNumber">'+t.k+' <small>ккал</small></p></div><div><small>Осталось</small><p>'+Math.max(0,p.calories-t.k)+' ккал</p></div></div><div class="pinkTrack"><i style="width:'+pct(t.k,p.calories)+'%"></i></div><div class="balanceSplit"><small>0 ккал</small><small>'+p.calories+' ккал</small></div><div class="pinkMacros">'+[["Белки",t.p,p.protein],["Жиры",t.f,p.fat],["Углеводы",t.c,p.carbs]].map(x=>'<div><small>'+x[0]+'</small><p>'+x[1]+' <small>/ '+x[2]+' г</small></p><div class="pinkTrack thin"><i style="width:'+pct(x[1],x[2])+'%"></i></div></div>').join("")+'</div></section>';
-    var meals=mealTypes.map(t=>'<div class="mealGroup"><small>'+t[1].toUpperCase()+'</small>'+currentMeals().filter(m=>mealType(m)===t[0]).map(m=>'<div class="mealRow"><img src="'+esc(m.image)+'"><div><strong>'+esc(m.name)+'</strong><span>'+m.kcal+' ккал · Б '+m.p+' · Ж '+m.f+' · У '+m.c+'</span></div><button class="mealCheck '+(m.eaten?'done':'')+'" onclick="MDB.eat(\''+m.id+'\')">'+(m.eaten?'✓':'')+'</button></div>').join("")+'</div>').join("");
-    var planned=state.workoutPlan.find(x=>x.date===iso()),w=planned&&state.workouts.find(x=>x.id===planned.workoutId);
-    return shell(title("Главная","")+balance+'<div class="dashboardGrid pinkDashboard"><section><div class="sectionTop"><h3>Питание сегодня</h3><button onclick="MDB.go(\'nutrition\')">Весь план</button></div><div class="panel">'+meals+'<button class="wideAction" onclick="MDB.go(\'nutrition\')">+ Добавить блюдо</button></div></section><section><h3>Тренировка сегодня</h3><div class="panel">'+(w?'<h3>'+esc(w.name)+'</h3><p>'+w.exerciseIds.length+' упражнений · '+w.minutes+' мин</p>':'<p>Нет тренировок</p>')+'<button class="primaryWide" onclick="MDB.go(\'training\')">В план тренировок</button></div></section></div>');
+    var t=totals(),p=state.profile,meals=currentMeals(),planned=state.workoutPlan.find(x=>x.date===iso()),w=planned&&state.workouts.find(x=>x.id===planned.workoutId);
+    var bar=(v,max,thin=false)=>'<div class="pinkTrack '+(thin?"thin":"")+'"><i style="width:'+pct(v,max)+'%"></i></div>';
+    return shell(title("Главная")+'<section class="panel homeBalance"><h2>Калории за день</h2><div class="balanceSplit"><div><small>Съедено</small><div class="balanceNumber">'+t.k+' <small>ккал</small></div></div><div class="right"><small>Осталось</small><div>'+Math.max(0,p.calories-t.k)+' ккал</div></div></div>'+bar(t.k,p.calories)+'<div class="balanceSplit muted"><small>0 ккал</small><small>'+p.calories+' ккал</small></div><div class="pinkMacros">'+[["Белки",t.p,p.protein],["Жиры",t.f,p.fat],["Углеводы",t.c,p.carbs]].map(x=>'<div><small>'+x[0]+'</small><div>'+x[1]+' <small>/ '+x[2]+' г</small></div>'+bar(x[1],x[2],true)+'</div>').join("")+'</div></section><div class="homeGrid"><section><div class="sectionTop"><h2>Питание сегодня</h2><button class="textAction" onclick="MDB.go(\'nutrition\')">Весь план</button></div><div class="panel homeMeals">'+mealTypes.map(type=>{var a=meals.filter(m=>mealType(m)===type[0]);return '<div class="mealGroup"><div class="balanceSplit muted"><small>'+type[1].toUpperCase()+'</small><small>'+planSum(a).kcal+' ккал</small></div>'+(a.map(m=>'<div class="mealRow"><img src="'+esc(m.image||images.bowl)+'" alt=""><div><strong>'+esc(m.name)+'</strong><small>Б '+m.p+' · Ж '+m.f+' · У '+m.c+'</small></div><button aria-label="Отметить блюдо" class="mealCheck '+(m.eaten?'done':'')+'" onclick="MDB.eat(\''+esc(m.id)+'\')">'+(m.eaten?'✓':'')+'</button></div>').join("")||'<p class="muted">Нет блюд</p>')+'</div>';}).join("")+'<button class="outlineBtn" onclick="MDB.go(\'nutrition\')">+ Добавить блюдо</button></div></section><section><div class="sectionTop"><h2>Тренировка сегодня</h2></div><div class="panel homeWorkout">'+(w?'<div class="workoutIntro"><span class="gymTile">'+navIcon("gym")+'</span><div><strong>'+esc(w.name)+'</strong><small>'+w.exerciseIds.length+' упражнений · '+w.minutes+' мин</small></div></div><button class="primaryWide" onclick="MDB.startWorkout(\''+esc(w.id)+'\')">'+(planned.done?'Повторить тренировку':'Начать тренировку')+'</button>':'<p class="muted">Нет тренировок</p><button class="outlineBtn" onclick="MDB.go(\'training\')">В план тренировок</button>')+'</div></section></div>');
   }
   function nutrition() {
     var tab = sub.nutrition;

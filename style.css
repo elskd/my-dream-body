@@ -9,3 +9,209 @@ h3{font-size:18px;font-weight:500;margin:16px 0 12px}h4{font-size:15px;font-weig
 
 /* Refined light appearance */
 html:not([data-theme=dark]) .panel,html:not([data-theme=dark]) .recipeCard,html:not([data-theme=dark]) .planGroups{border-color:#E9E7E8}html:not([data-theme=dark]) .primaryWide{background:#242424;border-color:#242424;color:#fff}html:not([data-theme=dark]) .pinkTrack{background:#F1EDF0}html:not([data-theme=dark]) .pinkMacros .pinkTrack i{background:#C77898}html:not([data-theme=dark]) .gymTile,html:not([data-theme=dark]) .remainingPink,html:not([data-theme=dark]) .lastTraining{background:#FFF7FA}html:not([data-theme=dark]) .outlineBtn{border-color:#DEDADD;color:#333}html:not([data-theme=dark]) .fourStats>div:not(:first-child){background:#fff;border:1px solid #EEE}html:not([data-theme=dark]) .navItem.active{color:#A35B7A}html:not([data-theme=dark]) .textAction{color:#333}html:not([data-theme=dark]) .settingsNote{background:#fff;border:1px solid #E9E7E8;color:#555}
+
+
+/* My Dream Body — refined editorial interface. */
+:root{
+  font-family: -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Arial,sans-serif;
+  --bg:#F6F6F4;
+  --surface:#FFFFFF;
+  --ink:#191A19;
+  --muted:#646663;
+  --line:#E8E9E5;
+  --accent:var(--chosen-accent,#C77898);
+  --active:color-mix(in srgb,var(--accent) 32%,white);
+  --soft:color-mix(in srgb,var(--accent) 12%,white);
+  --chip:#F2F3F0;
+  --shadow:0 2px 6px #191a1907;
+  --radius:20px;
+  font-size:15px;
+}
+html[data-theme=dark]{--chip:#343633;--shadow:none;--muted:#b7b9b6}
+html:not([data-theme=dark]) body{background:var(--bg)}
+h1{font-size:clamp(28px,3vw,38px);font-weight:550;letter-spacing:-.055em;line-height:1.13}
+h2{font-size:19px;font-weight:650;letter-spacing:-.026em}
+h3{font-size:17px;font-weight:650;letter-spacing:-.02em}
+strong,b{font-weight:650}
+small,.muted{color:var(--muted);font-size:12px}
+button,input,select{font-family:inherit}
+button{transition:background .15s,transform .15s}
+button:active{transform:scale(.97)}
+.pageMain{max-width:1220px;padding:32px 38px 40px}
+.pageTitle{margin-bottom:20px;align-items:center}
+.pageTitle .muted,.homeDate{text-transform:capitalize}
+.homeTitle{margin-bottom:14px}
+.homeDate{display:block;color:var(--muted);font-weight:500;line-height:1.2;margin-bottom:7px}
+.profileShortcut{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--surface);font-size:17px;font-weight:650;overflow:hidden;padding:0}
+.profileShortcut img{height:100%;width:100%;object-fit:cover}
+.panel,.recipeCard,.planGroups{border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);background:var(--surface)}
+html:not([data-theme=dark]) .panel,html:not([data-theme=dark]) .recipeCard,html:not([data-theme=dark]) .planGroups{border-color:var(--line)}
+.panel{padding:18px}
+.nutrientSummary{display:grid;gap:15px;margin-bottom:22px;padding:20px}
+.summaryTop{display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.summaryTop h2{font-size:13px;font-weight:550;color:var(--muted);margin-bottom:7px}
+.summaryValue{font-size:38px;line-height:1.04;font-weight:700;letter-spacing:-.06em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.summaryValue>span{font-size:14px;color:var(--muted);font-weight:500;letter-spacing:-.015em}
+.summaryRemain{display:grid;gap:4px;text-align:right}
+.summaryRemain strong{font-size:19px;white-space:nowrap;letter-spacing:-.04em}
+.summaryRemain strong span{font-size:12px;color:var(--muted);font-weight:500}
+.pinkTrack,.summaryTrack{height:8px;background:var(--chip);border-radius:100px}
+html:not([data-theme=dark]) .pinkTrack{background:var(--chip)}
+.pinkTrack i,html:not([data-theme=dark]) .pinkMacros .pinkTrack i{background:var(--accent)}
+.macroGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.macroCell{min-width:0;display:grid;gap:6px;padding:10px;background:var(--chip);border-radius:12px;--macro:#8FA9A0}
+.macroCell.macro1{--macro:var(--accent)}
+.macroCell.macro2{--macro:#B2A378}
+.macroLabel{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:5px}
+.macroLabel i{background:var(--macro);width:7px;height:7px;flex-shrink:0;border-radius:50%}
+.macroCell strong{font-size:16px;white-space:nowrap;letter-spacing:-.03em}
+.macroCell small{font-size:11px;font-weight:500}
+.miniTrack{height:3px;background:color-mix(in srgb,var(--ink) 9%,transparent);border-radius:99px;overflow:hidden}
+.miniTrack i{height:100%;display:block;background:var(--macro);border-radius:99px}
+.homeGrid{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px}
+.sectionTop{margin-bottom:11px}
+.dailyTitle{align-items:flex-end}
+.dailyTitle small{display:block;margin-top:3px}
+.homeMeals.mealCards{display:grid;gap:8px}
+.dailyMealGroup,.dailyMealGroup:last-of-type{background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow);border-radius:16px;padding:10px;display:grid;gap:10px}
+.mealRow{gap:11px;min-height:54px}
+.mealRow>img{width:63px;height:63px;border-radius:12px;background:var(--chip)}
+.mealRow>div{gap:4px}
+.mealRow strong,.editorialMeal strong{font-size:15px;line-height:1.24;letter-spacing:-.012em;font-weight:650}
+.mealCategory{font-size:11px!important;letter-spacing:0!important;color:var(--muted)}
+.mealNutrition{font-size:11.5px!important;color:var(--ink);font-weight:550;line-height:1.3}
+.mealNutrition span{color:var(--muted);font-weight:400}
+.mealCheck{width:29px;height:29px;min-width:29px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-size:16px;font-weight:600}
+.mealCheck.done{background:var(--active);border-color:transparent;color:var(--ink)}
+.emptyMeal{min-height:44px;padding:0 3px}
+.emptyMeal strong{font-weight:450;color:var(--muted)}
+.primaryWide,html:not([data-theme=dark]) .primaryWide{background:#242524;border:1px solid #242524;color:#fff;min-height:46px;font-size:14px;font-weight:600;border-radius:99px}
+html[data-theme=dark] .primaryWide{background:#eee;border-color:#eee;color:#202020}
+.outlineBtn,html:not([data-theme=dark]) .outlineBtn{background:var(--surface);border:1px solid var(--line);color:var(--ink);min-height:44px;font-weight:600}
+.addMealWide{margin-top:11px}
+.textAction,html:not([data-theme=dark]) .textAction{color:var(--ink);font-weight:550;font-size:13px}
+.actionPill{background:var(--surface)!important;border:1px solid var(--line)!important;border-radius:99px;padding:8px 11px;white-space:nowrap}
+.actionPill span{margin-left:3px;font-size:16px;line-height:.7}
+.homeWorkout{gap:13px;padding:15px}
+.workoutIntro{gap:12px}
+.gymTile,html:not([data-theme=dark]) .gymTile{background:var(--chip);color:var(--ink);border-radius:13px}
+.desktopNav{width:216px;background:var(--surface);padding:30px 14px;border:0;border-right:1px solid var(--line)}
+.logo{font-size:20px;font-weight:650;letter-spacing:-.05em;margin:2px 10px 38px}
+.desktopNav .navItem{padding:13px 15px;border-radius:14px;font-weight:500;color:var(--muted)}
+.desktopNav .navItem.active,html:not([data-theme=dark]) .desktopNav .navItem.active{background:var(--active);color:var(--ink);font-weight:650}
+.pageMain{margin-left:216px}
+.segmented{background:var(--surface);padding:5px;gap:4px;border:1px solid var(--line);border-radius:16px;margin-bottom:15px;box-shadow:var(--shadow)}
+.segmented button{border:0;padding:10px 14px;border-radius:12px;font-size:13px;font-weight:550;color:var(--muted)}
+.segmented button.selected{background:#242524;color:#fff;border:0}
+html[data-theme=dark] .segmented button.selected{background:#eee;color:#222}
+.editorialCalendar{padding:14px 14px 8px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.editorialCalendar h2{font-size:20px;font-weight:650}
+.editorialCalendar input,.exerciseSelect{background:var(--chip);border-color:transparent;color:var(--ink);border-radius:99px;padding:9px}
+.planDays{margin:8px 0}
+.planDay{color:var(--muted);font-size:12px}
+.planDay b{width:34px;height:34px;background:var(--chip);font-size:14px;font-weight:650}
+.planDay.chosen b{background:#242524;color:#fff}
+.planCalendar>button{padding:8px 4px;color:var(--ink)}
+.planSectionTitle{margin-top:6px}
+.planGroups.editorialMeals{border:0;border-radius:0;background:transparent;box-shadow:none;padding:0;gap:10px}
+.planGroup,.planGroup:not(:last-child){border:1px solid var(--line);border-radius:18px;padding:13px;background:var(--surface)}
+.planGroup h3{margin:0}
+.planGroup .sectionTop{margin-bottom:7px}
+.editorialAdd{display:grid;place-items:center;flex-shrink:0;width:30px;height:30px;border-radius:50%;background:var(--chip);color:var(--ink);font-size:22px;padding:0;font-weight:400}
+.editorialMeal{gap:10px;padding:8px 0;flex-wrap:nowrap}
+.editorialMeal:last-child{border-bottom:0}
+.editorialMeal>img{width:62px;height:62px;aspect-ratio:1;border-radius:12px;background:var(--chip);flex-shrink:0}
+.editorialMeal p{margin:4px 0}
+.mealActions{display:flex;gap:10px}
+.mealActions .textAction{font-size:11px;padding:2px 0;color:var(--muted)}
+.planEmpty{font-size:13px;padding:4px 0}
+.filterPills{gap:6px;scrollbar-width:none}
+.filterPills button{border:1px solid var(--line);font-size:13px;font-weight:550;padding:8px 13px;color:var(--ink)}
+.filterPills button.selected{background:#242524;color:white;border-color:#242524}
+.librarySearch{border-radius:16px;padding:5px 8px;align-items:center}
+.librarySearch input{padding:10px;outline-offset:0}
+.librarySearch button{background:var(--chip);color:var(--ink);padding:8px 12px}
+.recipeGrid{gap:12px}
+.recipeCard{border-radius:17px}
+.recipeCard>img{aspect-ratio:1.3;background:var(--chip)}
+.recipeCard>div{padding:12px}
+.recipeCard h4{font-size:15px;font-weight:650;line-height:1.2}
+.recipeCard .pinkText{color:var(--muted);font-size:11px}
+.recipeDetail{padding:14px}
+.recipeDetail>img{border-radius:15px;aspect-ratio:16/10;margin-bottom:12px}
+.recipeDetail h2{font-size:24px;margin-top:6px}
+.fourStats>div,html:not([data-theme=dark]) .fourStats>div:not(:first-child){background:var(--chip);border:none;border-radius:11px;padding:11px 8px;text-align:center}
+.fourStats>div:first-child{background:var(--active)}
+.fourStats strong{font-size:19px;font-weight:650}
+html:not([data-theme=dark]) .remainingPink,html:not([data-theme=dark]) .lastTraining,.pinkSoft{background:var(--surface)}
+.pinkText,.settingsIcon,.settingsLink.chosen{color:var(--ink)}
+.primaryBtn,.weightStepper button{background:var(--chip);color:var(--ink)}
+.settingsTag>span,.setPill{background:var(--chip);color:var(--ink)}
+.settingsForm input:not([type=radio]):not([type=checkbox]),.modalBox input,.modalBox select,.setGrid input{border:1px solid var(--line);background:var(--chip);border-radius:12px;color:var(--ink)}
+.settingsLink{padding:15px 0}
+.settingsForm .panel{padding:6px 15px}
+.settingsAvatar{background:var(--chip);color:var(--ink)}
+.wideAction{border-color:var(--line);color:var(--ink);margin-top:8px}
+.modalBox{border-radius:24px;background:var(--surface);padding:20px}
+.modalTitle{margin-bottom:16px}
+.modalBox label{font-size:13px;font-weight:550}
+.modalBox input,.modalBox select{min-height:43px}
+.modalShade{background:#17171755;backdrop-filter:blur(3px)}
+@media (min-width:761px) and (max-width:1050px){
+  .desktopNav{width:190px}
+  .pageMain{margin-left:190px;padding:25px}
+  .homeGrid{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  :root{font-size:15px}
+  .pageMain{margin:0 auto;padding:18px 14px calc(92px + env(safe-area-inset-bottom));max-width:560px}
+  .homeTitle{margin-bottom:14px}
+  .pageTitle:not(.homeTitle){margin-bottom:14px}
+  h1{font-size:30px}
+  h2{font-size:18px}
+  .panel{padding:14px}
+  .nutrientSummary{padding:15px;gap:12px;margin-bottom:17px}
+  .summaryValue{font-size:34px}
+  .summaryValue>span{font-size:13px}
+  .summaryRemain strong{font-size:17px}
+  .macroGrid{gap:6px}
+  .macroCell{padding:8px;gap:5px;border-radius:10px}
+  .macroCell strong{font-size:15px}
+  .macroCell small{font-size:10px}
+  .macroLabel{font-size:11px}
+  .homeGrid{grid-template-columns:1fr;gap:17px}
+  .mealRow>img{width:55px;height:55px}
+  .dailyMealGroup,.dailyMealGroup:last-of-type{padding:9px;border-radius:15px}
+  .mealRow{min-height:53px;gap:10px}
+  .mealRow strong{font-size:14px}
+  .mealNutrition{font-size:11px!important}
+  .mealCheck{width:27px;height:27px;min-width:27px}
+  .mobileNav{left:0;right:0;bottom:0;background:var(--surface);padding:7px 6px calc(7px + env(safe-area-inset-bottom));box-shadow:0 -4px 24px #191a190d;border:1px solid var(--line);border-width:1px 0 0;gap:3px}
+  .mobileNav .navItem{font-size:10px;letter-spacing:-.13px;gap:2px;min-height:56px;padding:6px 2px;border-radius:18px;justify-content:center;line-height:1.2;color:var(--muted)}
+  .mobileNav .navIcon{width:auto;height:24px;border-radius:0}
+  .mobileNav .navIcon svg{width:21px;height:21px}
+  .mobileNav .navItem.active,html:not([data-theme=dark]) .mobileNav .navItem.active{background:var(--active);color:var(--ink);font-weight:650}
+  .mobileNav .active .navIcon{background:transparent;color:var(--ink)}
+  .segmented{gap:3px;border-radius:14px;margin-bottom:12px}
+  .segmented button{padding:9px 12px;font-size:12px}
+  .editorialCalendar{padding:12px 11px 5px}
+  .planGroups.editorialMeals{grid-template-columns:1fr;gap:8px}
+  .planGroup,.planGroup:not(:last-child){padding:12px}
+  .editorialMeal>img{width:55px;height:55px}
+  .editorialMeal strong{font-size:14px}
+  .recipeGrid{gap:9px}
+  .recipeCard>div{padding:10px}
+  .recipeCard h4{font-size:14px}
+  .fourStats{gap:5px}
+  .fourStats>div{padding:10px 3px}
+  .modalShade{align-items:end;padding:0}
+  .modalBox{width:min(100%,560px);border-radius:24px 24px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom))}
+}
+@media(max-width:350px){
+  .pageMain{padding-inline:10px}
+  .macroCell{padding:7px 5px}
+  .summaryValue{font-size:30px}
+  .summaryValue>span{font-size:12px}
+  .mobileNav{gap:1px;padding-inline:3px}
+  .mobileNav .navItem{font-size:9px}
+}

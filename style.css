@@ -423,3 +423,114 @@ html[data-theme="dark"] .mealCheck:not(.done) { border-color: var(--line); }
 }
 .trainingDayGroup .sectionTop > div { display: grid; gap: var(--s1); }
 .trainingDayGroup .sectionTop .trainingDateLabel { display: block; margin: 0; }
+
+/* v32 — shared daily meal cards and date views. */
+.mealTags { display: flex; align-items: center; flex-wrap: wrap; gap: 4px; min-width: 0; }
+.mealExtraTag { display: none; }
+.mealCardControls { flex: 0 0 auto !important; display: flex !important; align-items: center; gap: 4px !important; }
+.mealMore { display: grid; place-items: center; border: 0; background: transparent; padding: 0; width: 28px; height: 28px; border-radius: 8px; color: var(--muted); font-size: 19px; line-height: 1; }
+.mealMore:hover { background: var(--subtle); color: var(--ink); }
+.emptyMealPhoto { display: none !important; }
+.mealCardText { min-width: 0; }
+.mealRow .mealNutrition { font-variant-numeric: tabular-nums; }
+.planToolbar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--s3); padding-block: 4px; }
+.planViewSwitch { display: flex; gap: 4px; background: var(--subtle); border: 1px solid var(--line); padding: 4px; border-radius: 12px; }
+.planViewSwitch button { min-height: 32px; border: 0; background: transparent; color: var(--muted); border-radius: 8px; padding: 4px 20px; font-size: 13px; font-weight: 500; }
+.planViewSwitch button.selected { background: var(--button); color: var(--button-text); }
+.planDateControls { display: flex; align-items: center; gap: var(--s2); min-width: 0; }
+.planDateInline { display: grid; place-items: center; min-width: 0; }
+.planDateInline input { width: 152px; min-height: 36px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); padding: 6px 8px; color: var(--ink); font-size: 14px; }
+.planDateInline strong { font-size: 14px; font-weight: 600; white-space: normal; text-align: center; }
+.planArrow { width: 36px; height: 36px; font-size: 24px; border-radius: 10px; }
+.planToday { padding: 4px 8px; }
+.plannedSummary { display: grid; gap: var(--s4); }
+.plannedSummary .fourStats { margin-top: 0; }
+.plannedSummary .fourStats strong { font-size: 25px; letter-spacing: -.035em; white-space: nowrap; }
+.plannedSummary .fourStats strong span { color: var(--muted); font-size: 12px; font-weight: 400; letter-spacing: 0; }
+.weeklyMealPlan { display: grid; gap: var(--s6); }
+.weeklyMealDay { display: grid; gap: var(--s3); min-width: 0; }
+.weeklyDayHeader > div { display: grid; gap: 4px; }
+.weekDayLink { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; text-align: left; width: fit-content; padding: 0; border: 0; background: transparent; font-size: 17px; font-weight: 600; text-transform: capitalize; }
+.weekDayLink span:not(.weekChevron) { border-radius: 6px; background: var(--active); padding: 2px 6px; font-size: 11px; font-weight: 500; }
+.weekChevron { font-size: 20px; color: var(--muted); line-height: 1; }
+.weeklyDayTotal { color: var(--ink); font-variant-numeric: tabular-nums; }
+.weeklyDayTotal span { color: var(--muted); }
+.weekEmptyMeal { min-height: 56px; width: 100%; padding: 12px 16px; border: 1px dashed var(--line); border-radius: 12px; background: var(--surface); text-align: left; font-size: 14px; color: var(--muted); }
+.weekEmptyMeal:hover { border-color: var(--muted); color: var(--ink); }
+.stockRow { min-height: 44px; }
+.stockRow strong { font-size: 15px; }
+.dishPicker { width: min(100%,520px); display: flex; flex-direction: column; gap: var(--s3); }
+.dishPicker .modalTitle { margin: 0 0 4px; }
+.dishPicker .modalTitle small { display: block; text-transform: capitalize; margin-top: 4px; }
+.pickerMealTypes,.formChoiceRow { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 4px; padding: 4px; border: 1px solid var(--line); border-radius: 12px; background: var(--subtle); }
+.pickerMealTypes button,.formChoice span { padding: 8px 4px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font-size: 13px; text-align: center; white-space: nowrap; font-weight: 500; }
+.pickerMealTypes button.selected,.formChoice input:checked + span { background: var(--button); color: var(--button-text); }
+.dishPickerList { display: grid; overflow: auto; max-height: min(44dvh,420px); min-height: 0; }
+.dishPickerItem { display: flex; align-items: center; width: 100%; gap: var(--s3); padding: var(--s3) 0; border: 0; border-bottom: 1px solid var(--line); background: transparent; text-align: left; color: var(--ink); }
+.dishPickerItem:last-child { border-bottom: 0; }
+.dishPickerItem:hover { background: var(--subtle); border-radius: 8px; }
+.dishPickerItem img { flex: 0 0 48px; width: 48px; height: 48px; border-radius: 8px; object-fit: cover; background: var(--subtle); }
+.dishPickerText { flex: 1; min-width: 0; display: grid; gap: 4px; }
+.dishPickerText strong { font-size: 14px; overflow-wrap: anywhere; }
+.dishPickerText small { font-size: 12px; }
+.dishPickerPlus { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; background: var(--subtle); color: var(--ink); font-size: 20px; flex-shrink: 0; }
+.dishPickerList > .planEmpty { padding: var(--s4) 0; }
+.mealOptions { display: grid; gap: var(--s2); }
+.mealOptions .modalTitle { margin: 0 0 var(--s2); }
+.deleteMealAction { color: #B74B5A; }
+.formChoiceField { border: 0; padding: 0; margin: 0; min-width: 0; display: grid; gap: var(--s2); }
+.formChoiceField legend { padding: 0; margin-bottom: var(--s2); font-size: 13px; font-weight: 500; }
+.formChoiceRow .formChoice { position: relative; display: grid; margin: 0; gap: 0; cursor: pointer; }
+.formChoice input { position: absolute; width: 1px; min-height: 0; height: 1px; opacity: 0; margin: 0; padding: 0; }
+.formChoice input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (min-width: 761px) {
+  .homeMeals.mealCards { background: transparent; border: 0; border-radius: 0; padding: 0; grid-template-columns: repeat(2,minmax(0,1fr)); gap: var(--s4); align-items: start; }
+  .dailyMealGroup,.dailyMealGroup:nth-child(-n+2) { border: 0; padding: 0; gap: var(--s4); align-content: start; }
+  .mealRow { display: grid; grid-template-columns: minmax(0,1fr) auto; grid-template-rows: auto 1fr; gap: 12px 4px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); padding: 8px 12px 14px; align-items: start; min-width: 0; }
+  .mealRow > img,.mealRow .emptyMealPhoto { grid-column: 1/-1; width: calc(100% + 8px); max-width: none; margin-inline: -4px; height: auto; aspect-ratio: 4/3; border-radius: 12px; object-fit: cover; background: var(--subtle); }
+  .mealRow .emptyMealPhoto { display: grid !important; place-items: center; color: var(--muted); }
+  .emptyMealPhoto svg { width: 28px; height: 28px; opacity: .55; }
+  .mealRow .mealCardText { gap: 8px; padding: 0; grid-column: 1; }
+  .mealTags { min-height: 23px; }
+  .mealCategory,.mealExtraTag { display: inline-block; font-size: 11px; line-height: 1.25; padding: 4px 7px; color: var(--ink); background: var(--subtle); border-radius: 6px; overflow-wrap: anywhere; }
+  .mealExtraTag { color: var(--muted); }
+  .mealRow strong { min-height: 39px; font-size: 15px; line-height: 1.3; }
+  .mealRow .mealNutrition { font-size: 12px; }
+  .mealRow .mealCardControls { grid-column: 2; grid-row: 2; align-self: start; }
+  .mealCheck,.mealMore { width: 28px; height: 28px; }
+  .mealCardControls .editorialAdd { width: 28px; height: 28px; }
+  .mealRow .mealCardControls:has(.mealMore) { flex-direction: column-reverse; gap: 8px !important; }
+  .mealRow.emptyMeal strong { min-height: 39px; }
+  .mealRow.emptyMeal .mealCardText::after { content: ''; display: block; height: 17px; }
+}
+@media (min-width: 1160px) {
+  .homeMeals.mealCards { grid-template-columns: repeat(4,minmax(0,1fr)); }
+}
+@media (max-width: 760px) {
+  .mealCardControls .mealMore { width: 24px; }
+  .planToolbar { gap: var(--s3); align-items: flex-start; }
+  .planViewSwitch { width: 100%; }
+  .planViewSwitch button { flex: 1; font-size: 14px; }
+  .planDateControls { width: 100%; justify-content: space-between; gap: 4px; }
+  .planDateInline { flex: 1; }
+  .planDateInline input { width: 100%; max-width: 175px; min-width: 116px; }
+  .planToday { font-size: 12px; padding: 4px; }
+  .planArrow { width: 32px; height: 36px; }
+  .plannedSummary .fourStats strong { font-size: 20px; }
+  .plannedSummary .fourStats strong span { font-size: 10px; }
+  .plannedSummary .sectionTop small { font-size: 11px; }
+  .dishPicker { width: min(100%,600px); }
+  .pickerMealTypes button,.formChoice span { font-size: 12px; }
+  .weeklyMealPlan { gap: var(--s5); }
+  .weeklyDayHeader .weekDayLink { font-size: 16px; }
+  .weeklyDayHeader .weeklyDayTotal { font-size: 12px; }
+}
+@media (min-width: 761px) {
+  .mealRow { position: relative; grid-template-columns: minmax(0,1fr); grid-template-rows: auto 1fr; }
+  .mealRow .mealCardText { grid-column: 1; }
+  .mealRow .mealCardControls,.mealRow .mealCardControls:has(.mealMore) { position: absolute; top: 16px; right: 12px; grid-column: auto; grid-row: auto; flex-direction: row; gap: 6px !important; }
+  .mealRow .mealCardControls .mealMore { background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 50%; }
+  .mealRow .mealCheck,.mealRow .mealMore,.mealRow .mealCardControls .editorialAdd { width: 32px; height: 32px; }
+  .mealRow .mealCheck.done { background: var(--active); }
+  .mealRow .mealCardText strong { min-height: 39px; }
+}
